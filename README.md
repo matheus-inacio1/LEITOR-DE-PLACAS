@@ -1,6 +1,6 @@
 # Leitor de placas
 
-Aplicativo simples para celular. Você escolhe ou tira uma foto e toca em **Ler placa**. O OpenCV tenta encontrar a região da placa e o Tesseract tenta reconhecer os caracteres.
+Aplicativo para celular. Use **Tirar foto** para abrir a câmera ou **Escolher da galeria** para selecionar uma imagem. Depois, toque em **Ler placa**. O OpenCV tenta encontrar a região da placa e o Tesseract tenta reconhecer os caracteres.
 
 ## Como abrir
 

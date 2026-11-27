@@ -1,13 +1,26 @@
 // Guarda os elementos da página para usar nos comandos abaixo.
-var fileInput = document.getElementById('file-input');
+var cameraInput = document.getElementById('camera-input');
+var galleryInput = document.getElementById('gallery-input');
+var cameraButton = document.getElementById('camera-button');
+var galleryButton = document.getElementById('gallery-button');
 var photo = document.getElementById('photo');
 var readButton = document.getElementById('read-button');
 var message = document.getElementById('message');
 var plateText = document.getElementById('plate');
 
-// Mostra a foto escolhida na tela.
-fileInput.addEventListener('change', function () {
-  var file = fileInput.files[0];
+// Os dois botões abrem seletores diferentes: câmera ou galeria.
+cameraButton.addEventListener('click', function () {
+  cameraInput.click();
+});
+
+galleryButton.addEventListener('click', function () {
+  galleryInput.click();
+});
+
+// Mostra na tela a foto selecionada em qualquer um dos botões.
+function loadPhoto(input) {
+  var file = input.files[0];
+  input.value = '';
 
   if (file) {
     readButton.disabled = true;
@@ -16,6 +29,14 @@ fileInput.addEventListener('change', function () {
     plateText.textContent = '---';
     message.textContent = 'Carregando a foto...';
   }
+}
+
+cameraInput.addEventListener('change', function () {
+  loadPhoto(cameraInput);
+});
+
+galleryInput.addEventListener('change', function () {
+  loadPhoto(galleryInput);
 });
 
 photo.addEventListener('load', function () {
