@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b10">
+  <title>Leitor de Placas</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <h1>Leitor de placas</h1>
+    <p>Escolha uma foto do veículo para tentar ler a placa.</p>
+
+    <label class="file-button" for="file-input">Escolher ou tirar foto</label>
+    <input id="file-input" type="file" accept="image/*" capture="environment">
+
+    <img id="photo" alt="Foto escolhida" hidden>
+
+    <button id="read-button" disabled>Ler placa</button>
+    <p id="message">Nenhuma foto selecionada.</p>
+
+    <section class="result">
+      <span>PLACA ENCONTRADA</span>
+      <strong id="plate">---</strong>
+    </section>
+  </main>
+
+  <script async src="https://docs.opencv.org/4.x/opencv.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
